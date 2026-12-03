@@ -1,4 +1,20 @@
-<?php require 'header.php'; ?>
+<?php
+require_once 'config.php';
+require_once 'inc/loader.php';
+$seo = ['title' => 'Gallery', 'description' => 'Photos of trainings, events and activities at Youth Development Institute (YDI) Swat.'];
+if (!empty($_GET['id'])) {
+    $seoDb = new database();
+    $seoDb->query("SELECT title, images FROM gallery WHERE id = ?", [(int) $_GET['id']]);
+    $seoRow = $seoDb->fetchObject();
+    if ($seoRow) {
+        $seoTitle = html_entity_decode($seoRow->title, ENT_QUOTES, 'UTF-8');
+        $seo = ['title' => $seoTitle . ' - Gallery', 'description' => 'Photos from ' . $seoTitle . ' at YDI Swat.', 'image' => explode('|', (string) $seoRow->images)[0] ?: null];
+    } else {
+        http_response_code(404);
+        $seo = ['title' => 'Gallery Not Found', 'noindex' => true];
+    }
+}
+require 'header.php'; ?>
 
 <?php
 $db = new database();
@@ -14,9 +30,11 @@ if (isset($_GET["id"]) && !empty($_GET["id"])) {
             $source = explode("|", $image->images);
             $title = safeHtml($image->title);
 
-            pageTitle($title, [
+            // pageTitle() escapes, so it takes the plain title ($title is already escaped)
+            $plainTitle = html_entity_decode($image->title, ENT_QUOTES, 'UTF-8');
+            pageTitle($plainTitle, [
                 ['label' => 'Gallery', 'url' => 'index.php#ourGallery'],
-                ['label' => $title]
+                ['label' => $plainTitle]
             ]);
 ?>
 

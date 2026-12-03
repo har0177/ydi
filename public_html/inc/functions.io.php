@@ -156,16 +156,20 @@ function secureMultipleFileUpload($files, $uploadPath) {
  * @param string $password Plain text password
  * @return string Hashed password
  */
-function securePasswordHash($password) {
-    // Use Argon2ID if available (PHP 7.3+), otherwise bcrypt
+/**
+ * The algorithm and options passwords are hashed with: Argon2ID if available (PHP 7.3+), otherwise bcrypt.
+ * @return array{0: string, 1: array<string, int>}
+ */
+function passwordHashSettings() {
     if (defined('PASSWORD_ARGON2ID')) {
-        return password_hash($password, PASSWORD_ARGON2ID, [
-            'memory_cost' => 65536,
-            'time_cost' => 4,
-            'threads' => 3
-        ]);
+        return [PASSWORD_ARGON2ID, ['memory_cost' => 65536, 'time_cost' => 4, 'threads' => 3]];
     }
-    return password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+    return [PASSWORD_BCRYPT, ['cost' => 12]];
+}
+
+function securePasswordHash($password) {
+    [$algo, $options] = passwordHashSettings();
+    return password_hash($password, $algo, $options);
 }
 
 /**
@@ -182,7 +186,9 @@ function verifyPassword($password, $hash, $updateCallback = null) {
         $valid = password_verify($password, $hash);
 
         // Check if rehash is needed (algorithm upgrade)
-        if ($valid && password_needs_rehash($hash, PASSWORD_ARGON2ID ?? PASSWORD_BCRYPT)) {
+        // Same algorithm and options as securePasswordHash(), or every login rewrites the hash
+        [$algo, $options] = passwordHashSettings();
+        if ($valid && password_needs_rehash($hash, $algo, $options)) {
             if (is_callable($updateCallback)) {
                 $newHash = securePasswordHash($password);
                 $updateCallback($newHash);

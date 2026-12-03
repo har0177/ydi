@@ -1,4 +1,20 @@
-<?php require 'header.php'; ?>
+<?php
+require_once 'config.php';
+require_once 'inc/loader.php';
+$seo = ['title' => 'Videos', 'description' => 'Videos from Youth Development Institute (YDI) Swat: trainings, events and student work.'];
+if (!empty($_GET['id'])) {
+    $seoDb = new database();
+    $seoDb->query("SELECT name, link FROM videos WHERE id = ?", [(int) $_GET['id']]);
+    $seoRow = $seoDb->fetchObject();
+    if ($seoRow) {
+        $seoTitle = html_entity_decode((string) $seoRow->name, ENT_QUOTES, 'UTF-8');
+        $seo = ['title' => $seoTitle, 'description' => $seoTitle . ' - a video from YDI Swat.', 'image' => 'https://img.youtube.com/vi/' . rawurlencode((string) $seoRow->link) . '/hqdefault.jpg', 'type' => 'video.other'];
+    } else {
+        http_response_code(404);
+        $seo = ['title' => 'Video Not Found', 'noindex' => true];
+    }
+}
+require 'header.php'; ?>
 
 <?php
 if (isset($_GET["id"]) && !empty($_GET["id"])) {

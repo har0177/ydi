@@ -1,4 +1,6 @@
-<?php require 'header.php'; ?>
+<?php
+$seo = ['title' => 'Online Quizzes', 'description' => 'Free online quizzes from YDI Swat to practise English and test your knowledge, topic by topic.'];
+require 'header.php'; ?>
 
 <?php
 $db = new database();

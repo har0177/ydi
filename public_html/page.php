@@ -1,4 +1,17 @@
-<?php require 'header.php'; ?>
+<?php
+require_once 'config.php';
+require_once 'inc/loader.php';
+$seoId = (isset($_GET['id']) && !empty($_GET['id'])) ? (int) $_GET['id'] : 1;
+$seoDb = new database();
+$seoDb->query("SELECT page_title, page_body FROM pages WHERE page_id = ?", [$seoId]);
+$seoRow = $seoDb->fetchObject();
+if ($seoRow) {
+    $seo = ['title' => html_entity_decode($seoRow->page_title, ENT_QUOTES, 'UTF-8'), 'description' => $seoRow->page_body, 'type' => 'article'];
+} else {
+    http_response_code(404);
+    $seo = ['title' => 'Page Not Found', 'noindex' => true];
+}
+require 'header.php'; ?>
 
 <?php
 $db = new database();

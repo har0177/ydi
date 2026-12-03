@@ -94,7 +94,7 @@ public function lastInsertId(){
     }
     
 public function queryValue($stmt, $field = NULL, $args = NULL){
-    $output = FALSE;
+    $output = [];
     $field = (is_array($field))? $field : array($field);
     try{
         $this->query($stmt, $args);

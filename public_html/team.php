@@ -1,4 +1,6 @@
-<?php require 'header.php'; ?>
+<?php
+$seo = ['title' => 'Our Team', 'description' => 'Meet the trainers and staff of Youth Development Institute (YDI) Swat.'];
+require 'header.php'; ?>
 
 <?php
 $teamList = fetchAll('team', 'team_order ASC');

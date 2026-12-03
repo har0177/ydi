@@ -15,10 +15,11 @@ $totalSlides = count($slides);
     <!-- Background Slides -->
     <div class="absolute inset-0">
         <?php foreach ($slides as $index => $slide) { ?>
-        <div class="absolute inset-0 transition-opacity duration-1000"
-             :class="currentSlide === <?php echo $index; ?> ? 'opacity-100 z-10' : 'opacity-0 z-0'">
-            <!-- Background Image -->
-            <img src="<?php echo htmlspecialchars($slide->image); ?>" alt="YDI Slide" class="w-full h-full object-cover">
+        <?php // The first slide's state is in the HTML so the page is right before Alpine starts (no layout shift) ?>
+        <div class="absolute inset-0 transition-opacity duration-1000 <?php echo $index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'; ?>"
+             :class="{ 'opacity-100 z-10': currentSlide === <?php echo $index; ?>, 'opacity-0 z-0': currentSlide !== <?php echo $index; ?> }">
+            <!-- Background Image: the first slide is the largest paint, so it loads first -->
+            <img src="<?php echo htmlspecialchars($slide->image); ?>" alt="<?php echo htmlspecialchars(trim(($slide->title1 ?? '') . ' ' . ($slide->title2 ?? '')) ?: 'Youth Development Institute Swat'); ?>" class="w-full h-full object-cover" decoding="async" fetchpriority="<?php echo $index === 0 ? 'high' : 'low'; ?>">
             <!-- Gradient Overlay -->
             <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-transparent"></div>
         </div>
@@ -40,12 +41,13 @@ $totalSlides = count($slides);
             <?php if (!empty($slides)) { ?>
             <!-- Dynamic Text Content for Each Slide -->
             <?php foreach ($slides as $index => $slide) { ?>
-            <div class="space-y-6 transition-opacity duration-700"
-                 :class="currentSlide === <?php echo $index; ?> ? 'opacity-100' : 'opacity-0 absolute'">
-                <h1 class="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight">
+            <div class="space-y-6 transition-opacity duration-700 <?php echo $index === 0 ? 'opacity-100' : 'opacity-0 absolute'; ?>"
+                 :class="{ 'opacity-100': currentSlide === <?php echo $index; ?>, 'opacity-0 absolute': currentSlide !== <?php echo $index; ?> }">
+                <?php $headingTag = $index === 0 ? 'h1' : 'p'; // one h1 on the page; the other slides look the same ?>
+                <<?php echo $headingTag; ?> class="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight">
                     <span class="block"><?php echo htmlspecialchars($slide->title1 ?? 'Welcome to'); ?></span>
                     <span class="block gradient-text"><?php echo htmlspecialchars($slide->title2 ?? 'Youth Development Institute'); ?></span>
-                </h1>
+                </<?php echo $headingTag; ?>>
 
                 <p class="text-lg md:text-xl text-slate-300 max-w-xl">
                     <?php echo htmlspecialchars($slide->title3 ?? 'Empowering youth through education, training, and development programs.'); ?>
@@ -85,8 +87,8 @@ $totalSlides = count($slides);
             <div class="flex gap-2 mt-12">
                 <?php for ($i = 0; $i < $totalSlides; $i++) { ?>
                 <button @click="currentSlide = <?php echo $i; ?>"
-                        class="h-1.5 rounded-full transition-all duration-300"
-                        :class="currentSlide === <?php echo $i; ?> ? 'bg-primary-500 w-20' : 'bg-white/30 hover:bg-white/50 w-12'"
+                        class="h-1.5 rounded-full transition-all duration-300 <?php echo $i === 0 ? 'bg-primary-500 w-20' : 'bg-white/30 hover:bg-white/50 w-12'; ?>"
+                        :class="{ 'bg-primary-500 w-20': currentSlide === <?php echo $i; ?>, 'bg-white/30 hover:bg-white/50 w-12': currentSlide !== <?php echo $i; ?> }"
                         aria-label="Go to slide <?php echo $i + 1; ?>"></button>
                 <?php } ?>
             </div>

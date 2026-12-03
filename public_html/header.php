@@ -38,15 +38,8 @@ unset($entry);
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- SEO Meta Tags -->
-    <meta property="og:url" content="https://www.ydi.edu.pk/" />
-    <meta property="og:type" content="Youth Development Institute" />
-    <meta property="og:title" content="YDI Swat" />
-    <meta name="keywords" content="ydi swat, ydi, YDI, english training, english institute, in house training, training, teacher training, English proficiency, teachers' development, computer literacy, ielts training, british council, akmal khan, youth development institute, youth development, xpertzdev, YDI Media College, training and consultancy, schools development">
-    <meta name="description" content="YDI Swat has dedicated resources to continuous research and development. Our R & D enabled us to design effective In house training on topics including English proficiency, teachers' development, computer literacy etc." />
-    <meta property="og:image" content="https://www.ydi.edu.pk/content/img/logo-school.png" />
-
-    <title>YDI Swat - Youth Development Institute</title>
+    <!-- Title, description, canonical, social cards: per page through $seo (inc/seo.php) -->
+    <?php seoHead($seo ?? []); ?>
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="content/img/favicon.png">
@@ -54,21 +47,21 @@ unset($entry);
     <!-- Preconnect to external origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://img.youtube.com">
 
-    <!-- Google Fonts (swap=display for fast first paint) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-    <?php include 'inc/tailwind-config.php'; ?>
+    <!-- Google Fonts: only the weights the pages use, loaded without blocking the first paint (text shows in the system font, then swaps) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap"></noscript>
 
     <!-- Alpine.js (pinned versions) -->
     <script defer src="https://unpkg.com/@alpinejs/collapse@3.14.8/dist/cdn.min.js"></script>
     <script defer src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js"></script>
 
-    <!-- Fancybox CSS (pinned version) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css"/>
+    <!-- Fancybox CSS (pinned version): only needed once a lightbox opens, so it does not block the first paint -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"/>
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css"/></noscript>
 
     <style>
         [x-cloak] { display: none !important; }
@@ -122,6 +115,10 @@ unset($entry);
             margin-bottom: 40px;
         }
     </style>
+
+    <!-- Tailwind, built ahead of time (npm run build:css) instead of compiled in the browser by the CDN script.
+         Kept after the inline styles above, where the CDN put its output, so the cascade is unchanged. -->
+    <link rel="stylesheet" href="content/css/site.css?v=<?php echo filemtime(__DIR__ . '/content/css/site.css'); ?>">
 </head>
 
 <body class="font-sans bg-white text-slate-800" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true', mobileMenu: false, enquireOpen: false, enquireService: '' }" :class="{ 'dark bg-slate-900 text-slate-200': darkMode }">
@@ -136,7 +133,7 @@ unset($entry);
                 <div class="flex items-center justify-between h-16 lg:h-20">
                     <!-- Logo -->
                     <a href="index.php" class="flex-shrink-0">
-                        <img src="content/img/logo-school.png" alt="YDI" class="h-12 lg:h-14 w-auto drop-shadow-lg hover:drop-shadow-xl hover:scale-105 transition-all duration-300" fetchpriority="high">
+                        <img src="content/img/logo-school.png" alt="YDI" width="332" height="102" class="h-12 lg:h-14 w-auto drop-shadow-lg hover:drop-shadow-xl hover:scale-105 transition-all duration-300">
                     </a>
 
                     <!-- Desktop Navigation -->
@@ -261,24 +258,3 @@ unset($entry);
         <!-- Spacer for fixed header -->
         <div class="h-16 lg:h-20"></div>
 
-        <?php
-        if ((isset($_POST['name']) && !empty($_POST['name'])) && (isset($_POST['email']) && !empty($_POST['email'])) && (isset($_POST['subject']) && !empty($_POST['subject']))) {
-            if (validateCsrfToken()) {
-                $name = htmlspecialchars($_POST['name']);
-                $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
-                $subject = htmlspecialchars($_POST['subject']);
-                $message = htmlspecialchars($_POST['msg'] ?? '');
-
-                $to = "hr@ydi.edu.pk";
-                $headers = 'MIME-Version: 1.0' . "\r\n";
-                $headers .= 'From:' . $email . "\r\n";
-                $headers .= 'Content-type: text/html; charset=utf-8' . "\r\n";
-
-                if (mail($to, $subject, $message, $headers)) {
-                    echo '<div class="fixed top-24 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 bg-accent-500 text-white rounded-lg shadow-lg animate-slide-up">
-                        E-Mail sent successfully! We will get back to you soon.
-                    </div>';
-                }
-            }
-        }
-        ?>

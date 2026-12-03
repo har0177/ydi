@@ -1,4 +1,6 @@
-<?php require 'header.php'; ?>
+<?php
+$seo = ['title' => 'Our Alumni', 'description' => 'Alumni of Youth Development Institute (YDI) Swat and where their training has taken them.'];
+require 'header.php'; ?>
 
 <?php
 $alumniList = fetchAll('alumni', 'alumni_order ASC');

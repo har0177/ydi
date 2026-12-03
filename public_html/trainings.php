@@ -1,4 +1,6 @@
-<?php require 'header.php'; ?>
+<?php
+$seo = ['title' => 'Trainings', 'description' => "In-house trainings by YDI Swat for schools and organisations: teachers' development, STEM solutions, students' development, English proficiency, creative and report writing, film making and photography."];
+require 'header.php'; ?>
 
 <!-- Page Title Section -->
 <section class="page-title-section">

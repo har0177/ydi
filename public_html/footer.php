@@ -261,11 +261,13 @@
     </div> <!-- End of main wrapper from header -->
 
     <!-- Fancybox JS (pinned version) -->
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
     <script>
-        // Initialize Fancybox
-        Fancybox.bind("[data-fancybox]", {
-            // Options
+        // Initialize Fancybox once its deferred script has run
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.Fancybox) {
+                Fancybox.bind("[data-fancybox]", {});
+            }
         });
 
         // Back to top button visibility
@@ -317,7 +319,9 @@
                 } catch (error) {
                     // Error
                     messageBox.className = 'mb-6 p-4 rounded-xl bg-red-100 dark:bg-red-900/30 border border-red-200 dark:border-red-800';
-                    messageBox.innerHTML = '<div class="flex items-center gap-3"><svg class="w-6 h-6 text-red-600 dark:text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg><p class="text-red-700 dark:text-red-300 font-medium">' + error.message + '</p></div>';
+                    messageBox.innerHTML = '<div class="flex items-center gap-3"><svg class="w-6 h-6 text-red-600 dark:text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg><p class="text-red-700 dark:text-red-300 font-medium"></p></div>';
+                    // As text: a server error page must not be injected as markup
+                    messageBox.querySelector('p').textContent = error.message;
                 }
 
                 messageBox.classList.remove('hidden');

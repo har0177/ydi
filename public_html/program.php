@@ -1,4 +1,16 @@
-<?php require 'header.php';
+<?php
+require_once 'config.php';
+require_once 'inc/loader.php';
+$seoDb = new database();
+$seoDb->query("SELECT p_title, p_body, image FROM programs WHERE p_id = ?", [(int) ($_GET['id'] ?? 0)]);
+$seoRow = $seoDb->fetchObject();
+if ($seoRow) {
+    $seo = ['title' => html_entity_decode($seoRow->p_title, ENT_QUOTES, 'UTF-8'), 'description' => $seoRow->p_body, 'image' => $seoRow->image ?: null];
+} else {
+    http_response_code(404);
+    $seo = ['title' => 'Program Not Found', 'noindex' => true];
+}
+require 'header.php';
 
 $db = new database();
 
@@ -10,9 +22,11 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
         $program = $db->fetchObject();
         $title = safeHtml($program->p_title);
 
-        pageTitle($title, [
+        // pageTitle() escapes, so it takes the plain title ($title is already escaped)
+        $plainTitle = html_entity_decode($program->p_title, ENT_QUOTES, 'UTF-8');
+        pageTitle($plainTitle, [
             ['label' => 'Programs', 'url' => 'index.php#ourCourses'],
-            ['label' => $title]
+            ['label' => $plainTitle]
         ]);
 ?>
 

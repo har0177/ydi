@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /inc/
+Disallow: /send_email.php
+Disallow: /quiz_online.php
+
+Sitemap: https://ydi.edu.pk/sitemap.xml

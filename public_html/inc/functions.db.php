@@ -40,7 +40,7 @@ function menu_name($id) {
     $db->query("SELECT menu_label FROM menus where menu_id = ?", array(
         $id));
     $r = $db->fetchObject();
-    return $r->menu_label;
+    return $r ? $r->menu_label : '';
 }
 
 function program_name($id) {
@@ -48,7 +48,7 @@ function program_name($id) {
     $db->query("SELECT p_title FROM programs where p_id = ?", array(
         $id));
     $r = $db->fetchObject();
-    return $r->p_title;
+    return $r ? $r->p_title : '';
 }
 
 function list_answer($cur = 0) {
@@ -88,7 +88,7 @@ function topic_name($id) {
         $id));
     $r = $db->fetchObject();
     // Decode HTML entities before returning
-    return html_entity_decode($r->topic_name, ENT_QUOTES, 'UTF-8');
+    return $r ? html_entity_decode($r->topic_name, ENT_QUOTES, 'UTF-8') : '';
 }
 
 function list_gender($cur = "") {

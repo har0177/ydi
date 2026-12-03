@@ -1,4 +1,6 @@
-<?php require 'header.php'; ?>
+<?php
+$seo = ['title' => 'Consultancy', 'description' => 'YDI Swat consultancy: business promotion, STEM advisory, school development, media services, third party evaluation, software and web development, and human resources.'];
+require 'header.php'; ?>
 
 <!-- Page Title Section -->
 <section class="page-title-section">
@@ -40,7 +42,7 @@
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 group-hover:text-primary-500 transition-colors">Business Promotion</h3>
                 <p class="text-slate-600 dark:text-slate-400 mb-4">Strategic marketing and branding solutions to boost your business visibility and growth.</p>
                 <a href="contact.php" class="inline-flex items-center gap-2 text-primary-500 font-medium">
-                    Learn More
+                    Learn More<span class="sr-only"> about Business Promotion</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                     </svg>
@@ -57,7 +59,7 @@
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 group-hover:text-green-500 transition-colors">School Development</h3>
                 <p class="text-slate-600 dark:text-slate-400 mb-4">Complete school improvement consulting including curriculum design and administration.</p>
                 <a href="contact.php" class="inline-flex items-center gap-2 text-green-500 font-medium">
-                    Learn More
+                    Learn More<span class="sr-only"> about School Development</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                     </svg>
@@ -74,7 +76,7 @@
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 group-hover:text-blue-500 transition-colors">Media Services</h3>
                 <p class="text-slate-600 dark:text-slate-400 mb-4">Professional video production, photography, and multimedia content creation.</p>
                 <a href="contact.php" class="inline-flex items-center gap-2 text-blue-500 font-medium">
-                    Learn More
+                    Learn More<span class="sr-only"> about Media Services</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                     </svg>
@@ -91,7 +93,7 @@
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 group-hover:text-purple-500 transition-colors">Software Development</h3>
                 <p class="text-slate-600 dark:text-slate-400 mb-4">Custom software solutions, mobile apps, and enterprise applications.</p>
                 <a href="contact.php" class="inline-flex items-center gap-2 text-purple-500 font-medium">
-                    Learn More
+                    Learn More<span class="sr-only"> about Software Development</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                     </svg>
@@ -108,7 +110,7 @@
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 group-hover:text-pink-500 transition-colors">Web Development</h3>
                 <p class="text-slate-600 dark:text-slate-400 mb-4">Modern, responsive websites and web applications for your business needs.</p>
                 <a href="contact.php" class="inline-flex items-center gap-2 text-pink-500 font-medium">
-                    Learn More
+                    Learn More<span class="sr-only"> about Web Development</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                     </svg>
@@ -125,7 +127,7 @@
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 group-hover:text-amber-500 transition-colors">Human Resources</h3>
                 <p class="text-slate-600 dark:text-slate-400 mb-4">HR consulting, recruitment support, and organizational development services.</p>
                 <a href="contact.php" class="inline-flex items-center gap-2 text-amber-500 font-medium">
-                    Learn More
+                    Learn More<span class="sr-only"> about Human Resources</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                     </svg>

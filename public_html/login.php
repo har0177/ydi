@@ -2,19 +2,21 @@
 require_once 'config.php';
 require_once 'inc/loader.php';
 ob_start();
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Handle logout (before the signed-in redirect, or a signed-in student could never log out)
+if (isset($_GET["do"]) && $_GET["do"] == "logout") {
+    session_unset();
+    session_destroy();
+    header("Location: index.php");
+    exit();
+}
 
 // Check if already logged in
 if (isset($_SESSION["std_id"]) && isset($_SESSION["std_level"])) {
     header("Location: student/index.php");
-    exit();
-}
-
-// Handle logout
-if (isset($_GET["do"]) && $_GET["do"] == "logout") {
-    session_destroy();
-    session_unset();
-    header("Location: index.php");
     exit();
 }
 
@@ -144,9 +146,11 @@ if (isset($_POST["forg"])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $page_title; ?> - YDI e-Learning</title>
+    <title><?php echo htmlspecialchars($page_title); ?> - YDI e-Learning</title>
+    <meta name="robots" content="noindex, follow">
 
-    <?php include 'inc/tailwind-config.php'; ?>
+    <!-- Tailwind, built ahead of time (npm run build:css) -->
+    <link rel="stylesheet" href="content/css/site.css?v=<?php echo filemtime(__DIR__ . '/content/css/site.css'); ?>">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

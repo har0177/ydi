@@ -1,10 +1,23 @@
 <?php
+$seo = ['title' => 'Online Quiz', 'noindex' => true];
 require 'header.php';
 require_once 'inc/csrf.php';
 $db = new database();
 $user = $_SERVER['REMOTE_ADDR'];
 
 if (isset($_GET['result']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $resultTopicId = (int) $_GET['result'];
+    $topicExists = $resultTopicId > 0 && isset($db->queryValue("SELECT topic_id FROM topics WHERE topic_id = ?", "topic_id", array($resultTopicId))->topic_id);
+    if (!$topicExists) {
+        msgBox("error", "This quiz was not found.");
+        require 'footer.php';
+        exit();
+    }
+    if (!validateCsrfToken($_POST['csrf_token'] ?? '')) {
+        msgBox("error", "Your session expired. Please open the quiz again.");
+        require 'footer.php';
+        exit();
+    }
     if (!empty($user)) {
         $right_answer = 0;
         $wrong_answer = 0;
@@ -44,6 +57,7 @@ if (isset($_GET['result']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $ans = "";
         while ($result = $db->fetchObject($response)) {
+            $ans = "";
             if ($_POST[$result->id] == 1) {
                 $ans = $result->answer1;
             } else if ($_POST[$result->id] == 2) {
@@ -67,9 +81,10 @@ if (isset($_GET['result']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
         $id = $user;
-        $topic = topic_name($_GET['result']);
+        $topic = topic_name($resultTopicId);
 
-        $db->query("insert into marks Values(null,?,?,?)", array($right_answer * 10, $id, $_GET['result']));
+        $db->query("insert into marks Values(null,?,?,?)", array($right_answer * 10, $id, $resultTopicId));
+        regenerateCsrfToken();
 
         $total_questions = $right_answer + $wrong_answer + $unanswered;
         $percentage = $total_questions > 0 ? round(($right_answer / $total_questions) * 100) : 0;
@@ -334,16 +349,22 @@ if (isset($_GET['result']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         </svg>
                         Time Remaining
                     </h3>
-                    <div id="timer" class="text-center">
-                        <script type="text/javascript">
-                            var myCountdownTest = new Countdown({
-                                time: <?php echo $quizTime; ?>,
-                                width: 200,
-                                height: 80,
-                                rangeHi: "minute"
-                            });
-                        </script>
-                    </div>
+                    <div id="timer" class="text-center font-display text-4xl font-bold text-slate-800 dark:text-white tabular-nums" data-seconds="<?php echo (int) $quizTime; ?>" aria-live="polite"></div>
+                    <script>
+                        // Countdown of the quiz time (seconds); the old Countdown library was never loaded
+                        (function () {
+                            var el = document.getElementById('timer');
+                            var left = parseInt(el.getAttribute('data-seconds'), 10) || 0;
+                            function draw() {
+                                var m = Math.floor(left / 60), s = left % 60;
+                                el.textContent = left > 0 ? (m + ':' + (s < 10 ? '0' : '') + s) : "Time's up";
+                            }
+                            draw();
+                            if (left > 0) {
+                                var t = setInterval(function () { left--; draw(); if (left <= 0) { clearInterval(t); } }, 1000);
+                            }
+                        })();
+                    </script>
 
                     <!-- Progress Indicator -->
                     <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700">
@@ -506,9 +527,8 @@ require 'footer.php';
     });
 
     // Success message auto-hide
-    $(document).ready(function() {
-        $("#successMessage").delay(5000).slideUp(300);
-    });
+    setTimeout(function () {
+        var box = document.getElementById('successMessage');
+        if (box) { box.classList.add('hidden'); }
+    }, 5000);
 </script>
-</body>
-</html>

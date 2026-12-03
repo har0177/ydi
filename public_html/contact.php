@@ -1,24 +1,25 @@
-<?php require 'header.php'; ?>
+<?php
+$seo = ['title' => 'Contact Us', 'description' => 'Contact Youth Development Institute (YDI) Swat: Building #05, Behind Girls Degree College, Saidu Sharif, Mingora. Phone +92-946-725501, email info@ydi.edu.pk.'];
+require 'header.php'; ?>
 
 <?php
 $success = false;
 $error = '';
 
-if (isset($_POST['submit'])) {
-    if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!validateCsrfToken($_POST['csrf_token'] ?? '')) {
         $error = 'Invalid security token. Please try again.';
     } else {
-        $name = cleanString($_POST['name'] ?? '');
-        $email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
-        $subject = cleanString($_POST['subject'] ?? '');
-        $message = cleanString($_POST['msg'] ?? '');
-
-        if (empty($name) || empty($email) || empty($subject) || empty($message)) {
-            $error = 'Please fill in all required fields.';
-        } elseif (!$email) {
-            $error = 'Please enter a valid email address.';
-        } else {
-            $success = true;
+        $error = sendContactMessage([
+            'name'    => $_POST['name'] ?? '',
+            'email'   => $_POST['email'] ?? '',
+            'subject' => $_POST['subject'] ?? '',
+            'message' => $_POST['msg'] ?? '',
+            'phone'   => $_POST['phone'] ?? '',
+        ]) ?? '';
+        $success = $error === '';
+        if ($success) {
+            regenerateCsrfToken();
         }
     }
 }

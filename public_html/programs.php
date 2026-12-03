@@ -1,4 +1,6 @@
-<?php require 'header.php'; ?>
+<?php
+$seo = ['title' => 'Programs', 'description' => 'YDI Swat programs: English Proficiency, STEM Academy, IELTS, Communication Skills, Presentation Skills, Academic Coaching and Interview Tackling. Find a course and enrol.'];
+require 'header.php'; ?>
 
 <?php
 $programsList = fetchAll('programs', 'p_id ASC');
@@ -29,7 +31,7 @@ pageTitle('Our Programs', [['label' => 'Programs']]);
                         <?php echo truncateText($p->p_body, 150); ?>
                     </p>
                     <a href="program.php?id=<?php echo (int)$p->p_id; ?>" class="inline-flex items-center gap-2 text-primary-500 font-medium group/link">
-                        Learn More
+                        Learn More<span class="sr-only"> about <?php echo safeHtml($p->p_title); ?></span>
                         <svg class="w-4 h-4 group-hover/link:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                         </svg>

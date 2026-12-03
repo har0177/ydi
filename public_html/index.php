@@ -1,4 +1,6 @@
-<?php include("header.php"); ?>
+<?php
+$seo = ['title' => '', 'description' => 'YDI Swat: English proficiency, STEM Academy, IELTS, communication skills, teacher and student trainings, and school consultancy in Swat, KP.'];
+require 'header.php'; ?>
 <?php include("banner.php"); ?>
 
 <!-- Main Content -->
@@ -291,7 +293,7 @@ if (count($programsList) > 0) {
                         <?php echo truncateText($p->p_body, 100); ?>
                     </p>
                     <a href="program.php?id=<?php echo (int)$p->p_id; ?>" class="inline-flex items-center gap-2 text-primary-500 font-medium text-sm group/link">
-                        Learn More
+                        Learn More<span class="sr-only"> about <?php echo safeHtml($p->p_title); ?></span>
                         <svg class="w-4 h-4 group-hover/link:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                         </svg>

@@ -1,4 +1,6 @@
-<?php require 'header.php'; ?>
+<?php
+$seo = ['title' => 'Enroll Now', 'description' => 'Enrol in a YDI Swat program: choose a course, send your details and our team will contact you.'];
+require 'header.php'; ?>
 
 <?php
 $db = new database();
@@ -7,25 +9,47 @@ $error = "";
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['enroll'])) {
-    $name = cleanString($_POST['name'] ?? '');
-    $email = cleanString($_POST['email'] ?? '');
-    $phone = cleanString($_POST['phone'] ?? '');
-    $program = cleanString($_POST['program'] ?? '');
-    $message = cleanString($_POST['message'] ?? '');
-
-    if (empty($name) || empty($email) || empty($phone) || empty($program)) {
-        $error = "Please fill in all required fields.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = "Please enter a valid email address.";
+    if (!validateCsrfToken($_POST['csrf_token'] ?? '')) {
+        $error = 'Invalid security token. Please refresh the page and try again.';
     } else {
-        // Here you would typically save to database or send email
-        // For now, we'll just show success
-        $success = true;
+        // Sent to the office as an enquiry for the chosen programme (saved in tblcontact too)
+        $program = trim($_POST['program'] ?? '');
+        $programId = ctype_digit($program) ? (int) $program : 0;
+        if (ctype_digit($program)) {
+            $db->query("SELECT p_title FROM programs WHERE p_id = ?", [(int) $program]);
+            $row = $db->fetchObject();
+            $program = $row ? html_entity_decode($row->p_title, ENT_QUOTES, 'UTF-8') : '';
+        } elseif ($program === 'other') {
+            $program = 'Other';
+        } else {
+            $program = '';
+        }
+        $message = trim($_POST['message'] ?? '');
+        $error = sendContactMessage([
+            'name'    => $_POST['name'] ?? '',
+            'email'   => $_POST['email'] ?? '',
+            'phone'   => $_POST['phone'] ?? '',
+            'service' => $program !== '' ? 'Enrolment: ' . $program : '',
+            'message' => $message !== '' ? $message : 'Enrolment request for ' . $program,
+        ], 'enquiry') ?? '';
+        $success = $error === '';
+        if ($success) {
+            // Listed on the admin Enrolments screen (admin/feedback.php), which escapes on output
+            try {
+                $db->runQuery(
+                    "INSERT INTO enroll (program, name, contact, address, email) VALUES (?, ?, ?, ?, ?)",
+                    [$programId, trim($_POST['name']), trim($_POST['phone']), $message, trim($_POST['email'])]
+                );
+            } catch (PDOException $e) {
+                error_log('enroll insert failed: ' . $e->getMessage());
+            }
+            regenerateCsrfToken();
+        }
     }
 }
 
 // Get programs for dropdown
-$db->query("SELECT p_id, p_title FROM programs WHERE status = 1 ORDER BY p_order ASC");
+$db->query("SELECT p_id, p_title FROM programs ORDER BY p_id ASC"); // programs has no status / order column
 $programs = [];
 while ($p = $db->fetchObject()) {
     $programs[] = $p;
@@ -161,6 +185,7 @@ while ($p = $db->fetchObject()) {
                     <?php } ?>
 
                     <form method="POST" action="" class="space-y-5">
+                        <?php echo csrfField(); ?>
                         <div>
                             <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Full Name <span class="text-red-500">*</span></label>
                             <input type="text" name="name" required
