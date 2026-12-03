@@ -19,7 +19,7 @@ pageTitle('Meet Our People', [['label' => 'Our Team']]);
                 <div class="relative mb-4 mx-auto w-28 h-28 lg:w-36 lg:h-36">
                     <div class="absolute inset-0 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 p-1 transform group-hover:scale-105 transition-transform duration-300">
                         <div class="w-full h-full rounded-full overflow-hidden bg-white dark:bg-slate-800">
-                            <img src="<?php echo htmlspecialchars($member->image); ?>" alt="<?php echo safeHtml($member->title); ?>" class="w-full h-full object-cover">
+                            <img src="<?php echo asset($member->image); ?>" alt="<?php echo safeHtml($member->title); ?>" class="w-full h-full object-cover">
                         </div>
                     </div>
                 </div>

@@ -111,7 +111,7 @@ function renderClientCard($cl) {
         <div class="relative mb-4 mx-auto w-28 h-28 lg:w-32 lg:h-32">
             <div class="absolute inset-0 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 p-1 transform group-hover:scale-105 transition-transform duration-300">
                 <div class="w-full h-full rounded-full overflow-hidden bg-white flex items-center justify-center p-3">
-                    <img loading="lazy" decoding="async" src="' . htmlspecialchars($cl->image) . '" alt="' . safeHtml($cl->title) . '" class="max-w-full max-h-full object-contain">
+                    <img loading="lazy" decoding="async" src="' . asset($cl->image) . '" alt="' . safeHtml($cl->title) . '" class="max-w-full max-h-full object-contain">
                 </div>
             </div>
         </div>

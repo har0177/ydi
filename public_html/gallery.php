@@ -45,7 +45,7 @@ if (isset($_GET["id"]) && !empty($_GET["id"])) {
             <?php foreach ($source as $img) { ?>
             <div class="group relative overflow-hidden rounded-2xl img-zoom aspect-square">
                 <a href="<?php echo htmlspecialchars($img); ?>" data-fancybox="gallery" data-caption="<?php echo $title; ?>">
-                    <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo $title; ?>" class="w-full h-full object-cover">
+                    <img src="<?php echo asset($img); ?>" alt="<?php echo $title; ?>" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
                         <div class="w-14 h-14 bg-primary-500 rounded-full flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform duration-300">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -114,7 +114,7 @@ if (isset($_GET["id"]) && !empty($_GET["id"])) {
             ?>
             <div class="group relative overflow-hidden rounded-2xl img-zoom aspect-square">
                 <a href="gallery.php?id=<?php echo (int)$gal->id; ?>">
-                    <img src="<?php echo htmlspecialchars($firstImage); ?>" alt="<?php echo $title; ?>" class="w-full h-full object-cover">
+                    <img src="<?php echo asset($firstImage); ?>" alt="<?php echo $title; ?>" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-4">
                         <h4 class="text-white font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform"><?php echo $title; ?></h4>
                         <div class="flex items-center gap-2 mt-2 transform translate-y-4 group-hover:translate-y-0 transition-transform" style="transition-delay: 50ms;">

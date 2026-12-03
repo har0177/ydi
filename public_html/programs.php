@@ -17,7 +17,7 @@ pageTitle('Our Programs', [['label' => 'Programs']]);
             <?php foreach ($programsList as $p) { ?>
             <div class="group relative bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 card-hover">
                 <div class="relative aspect-[4/3] overflow-hidden">
-                    <img src="<?php echo htmlspecialchars($p->image); ?>" alt="<?php echo safeHtml($p->p_title); ?>" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <img src="<?php echo asset($p->image); ?>" alt="<?php echo safeHtml($p->p_title); ?>" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
                     <div class="absolute top-4 left-4">
                         <span class="px-3 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full">Program</span>

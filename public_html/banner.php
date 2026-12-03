@@ -19,7 +19,7 @@ $totalSlides = count($slides);
         <div class="absolute inset-0 transition-opacity duration-1000 <?php echo $index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'; ?>"
              :class="{ 'opacity-100 z-10': currentSlide === <?php echo $index; ?>, 'opacity-0 z-0': currentSlide !== <?php echo $index; ?> }">
             <!-- Background Image: the first slide is the largest paint, so it loads first -->
-            <img src="<?php echo htmlspecialchars($slide->image); ?>" alt="<?php echo htmlspecialchars(trim(($slide->title1 ?? '') . ' ' . ($slide->title2 ?? '')) ?: 'Youth Development Institute Swat'); ?>" class="w-full h-full object-cover" decoding="async" fetchpriority="<?php echo $index === 0 ? 'high' : 'low'; ?>">
+            <img src="<?php echo asset($slide->image); ?>" alt="<?php echo htmlspecialchars(trim(($slide->title1 ?? '') . ' ' . ($slide->title2 ?? '')) ?: 'Youth Development Institute Swat'); ?>" class="w-full h-full object-cover" decoding="async" fetchpriority="<?php echo $index === 0 ? 'high' : 'low'; ?>">
             <!-- Gradient Overlay -->
             <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-transparent"></div>
         </div>

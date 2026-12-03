@@ -42,7 +42,7 @@ unset($entry);
     <?php seoHead($seo ?? []); ?>
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="content/img/favicon.png">
+    <link rel="shortcut icon" href="<?php echo asset('content/img/favicon.png'); ?>">
 
     <!-- Preconnect to external origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +118,7 @@ unset($entry);
 
     <!-- Tailwind, built ahead of time (npm run build:css) instead of compiled in the browser by the CDN script.
          Kept after the inline styles above, where the CDN put its output, so the cascade is unchanged. -->
-    <link rel="stylesheet" href="content/css/site.css?v=<?php echo filemtime(__DIR__ . '/content/css/site.css'); ?>">
+    <link rel="stylesheet" href="<?php echo asset('content/css/site.css'); ?>">
 </head>
 
 <body class="font-sans bg-white text-slate-800" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true', mobileMenu: false, enquireOpen: false, enquireService: '' }" :class="{ 'dark bg-slate-900 text-slate-200': darkMode }">
@@ -133,7 +133,7 @@ unset($entry);
                 <div class="flex items-center justify-between h-16 lg:h-20">
                     <!-- Logo -->
                     <a href="index.php" class="flex-shrink-0">
-                        <img src="content/img/logo-school.png" alt="YDI" width="332" height="102" class="h-12 lg:h-14 w-auto drop-shadow-lg hover:drop-shadow-xl hover:scale-105 transition-all duration-300">
+                        <img src="<?php echo asset('content/img/logo-school.png'); ?>" alt="YDI" width="332" height="102" class="h-12 lg:h-14 w-auto drop-shadow-lg hover:drop-shadow-xl hover:scale-105 transition-all duration-300">
                     </a>
 
                     <!-- Desktop Navigation -->

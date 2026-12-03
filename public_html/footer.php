@@ -147,7 +147,7 @@
             <!-- About Column -->
             <div class="lg:col-span-2">
                 <a href="index.php" class="inline-block mb-6">
-                    <img src="content/img/logo-school.png" alt="YDI" class="h-16 brightness-0 invert">
+                    <img src="<?php echo asset('content/img/logo-school.png'); ?>" alt="YDI" class="h-16 brightness-0 invert">
                 </a>
                 <p class="text-slate-400 mb-6 max-w-md leading-relaxed">
                     Youth Development Institute (YDI) is KPK's premier institution dedicated to empowering youth through education, training, and development programs.

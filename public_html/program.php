@@ -38,7 +38,7 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
             <div class="lg:col-span-1">
                 <div class="sticky top-24">
                     <div class="rounded-2xl overflow-hidden shadow-xl">
-                        <img src="<?php echo htmlspecialchars($program->image); ?>" alt="<?php echo $title; ?>" class="w-full h-auto">
+                        <img src="<?php echo asset($program->image); ?>" alt="<?php echo $title; ?>" class="w-full h-auto">
                     </div>
 
                     <!-- Quick Info Card -->

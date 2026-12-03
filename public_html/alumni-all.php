@@ -19,7 +19,7 @@ pageTitle('Our Alumni', [['label' => 'Alumni']]);
                 <div class="relative mb-4 mx-auto w-28 h-28 lg:w-36 lg:h-36">
                     <div class="absolute inset-0 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 p-1 transform group-hover:scale-105 transition-transform duration-300">
                         <div class="w-full h-full rounded-full overflow-hidden bg-white dark:bg-slate-800">
-                            <img src="<?php echo htmlspecialchars($alum->image); ?>" alt="<?php echo safeHtml($alum->title); ?>" class="w-full h-full object-cover">
+                            <img src="<?php echo asset($alum->image); ?>" alt="<?php echo safeHtml($alum->title); ?>" class="w-full h-full object-cover">
                         </div>
                     </div>
                 </div>

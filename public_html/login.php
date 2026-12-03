@@ -150,7 +150,7 @@ if (isset($_POST["forg"])) {
     <meta name="robots" content="noindex, follow">
 
     <!-- Tailwind, built ahead of time (npm run build:css) -->
-    <link rel="stylesheet" href="content/css/site.css?v=<?php echo filemtime(__DIR__ . '/content/css/site.css'); ?>">
+    <link rel="stylesheet" href="<?php echo asset('content/css/site.css'); ?>">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
